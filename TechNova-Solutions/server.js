@@ -1,13 +1,39 @@
 const express = require("express");
 const path = require("path");
+const { auth, requiresAuth } = require('express-openid-connect');
+
+
 require('dotenv').config();
 
 const db = require('./config/db');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+//Auth0 configuration
+app.use(auth({
+    authRequired: false,
+    auth0Logout: true,
+    secret: process.env.AUTH0_SECRET,
+    baseURL: process.env.AUTH0_BASE_URL,
+    clientID: process.env.AUTH0_CLIENT_ID,
+    clientSecret: process.env.AUTH0_CLIENT_SECRET,
+    issuerBaseURL: process.env.AUTH0_ISSUER_BASE_URL,
+    authorizationParams: {
+        response_type: 'code',
+        scope: 'openid profile email'
+    }
+}));
+
+// public frontend
 app.use(express.static(path.join(__dirname, 'public')));
 
+// protected employee route
+app.get('/home', requiresAuth(), (req, res) => {
+    res.send('Authentication successfull');
+})
+
+// start application
 async function StartServer(){
     try{
         await db.query('SELECT 1');
