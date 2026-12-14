@@ -11,3 +11,10 @@ const app = express();
 const PORT = process.env.AUTH_API_PORT || 4000;
 const API_SECRET = process.env.AUTH_API_SECRET;
 
+if(!API_SECRET || API_SECRET.length < 32){
+    console.log("Authentication API secret is missing or too short");
+    process.exit(1);
+}
+
+app.disable('x-powered-by');
+app.use(express.json({limit: '10kb'}));
