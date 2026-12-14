@@ -47,3 +47,9 @@ const authlimiter = ratelimit({
         message: 'To many request. Try again later.'
     }
 });
+
+app.use('/api/auth', authlimiter, verifyApiSecret);
+
+function validEmail(email){
+    return typeof email == 'string' && email.length <= 255 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
