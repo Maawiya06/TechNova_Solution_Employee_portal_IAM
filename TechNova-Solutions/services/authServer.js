@@ -53,3 +53,11 @@ app.use('/api/auth', authlimiter, verifyApiSecret);
 function validEmail(email){
     return typeof email == 'string' && email.length <= 255 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
+
+function userProfile(user){
+    return{
+        user_id: String(user.user_id),
+        email: user.email,
+        email_verified: Boolean(user.email_verified)
+    };
+}
