@@ -7,6 +7,7 @@ require('dotenv').config();
 
 const authDB = require('../config/authDB');
 const { profile } = require('console');
+const { bytes } = require('stream/consumers');
 
 const app = express();
 const PORT = process.env.AUTH_API_PORT || 4000;
@@ -61,3 +62,8 @@ function userProfile(user){
         email_verified: Boolean(user.email_verified)
     };
 }
+
+// Dummy hash reduce timing diffrence for unknown users
+const dummyHash = bcrypt.hashSync(
+    crypto.randomBytes(32).toString('hex'), 12
+);
