@@ -37,3 +37,13 @@ function verifyApiSecret(req, res, next){
     next();
 }
 
+// limit excessive authentication request
+const authlimiter = ratelimit({
+    window: 60 * 1000,
+    limit: 20,
+    stadardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        message: 'To many request. Try again later.'
+    }
+});
