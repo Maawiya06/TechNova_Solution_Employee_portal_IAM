@@ -132,5 +132,15 @@ app.post('/api/auth/get-user', async(req, res) => {
         });
     }
 
-    
+    try{
+        const [row] = await authDB.execute(
+            `SELECT user_id, email, email_verified, account_status
+                FROM users
+                WHERE email = ?
+                LIMIT 1`,
+            [email.trim()]
+        );
+
+        const user = row[0];
+    }
 })
