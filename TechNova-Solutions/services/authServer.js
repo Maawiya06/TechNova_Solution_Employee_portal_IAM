@@ -101,5 +101,18 @@ app.post('/api/auth/login', async(req, res) =>{
         );
 
 
+        if(!user ||
+            !passwordMatch ||
+            user.account_status !== 'active'
+        ){
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+
+        return res.status(200).json(userProfile(user));
+    }
+    catch(error){
+        
     }
 });
