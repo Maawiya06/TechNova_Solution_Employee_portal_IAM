@@ -142,5 +142,13 @@ app.post('/api/auth/get-user', async(req, res) => {
         );
 
         const user = row[0];
+
+        if(!user || user.account_status !== 'active'){
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json(userProfile(user));
     }
 })
