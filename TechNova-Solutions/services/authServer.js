@@ -8,6 +8,8 @@ require('dotenv').config();
 const authDB = require('../config/authDB');
 const { profile } = require('console');
 const { bytes } = require('stream/consumers');
+const { emit } = require('cluster');
+const { auth } = require('express-openid-connect');
 
 const app = express();
 const PORT = process.env.AUTH_API_PORT || 4000;
@@ -67,3 +69,30 @@ function userProfile(user){
 const dummyHash = bcrypt.hashSync(
     crypto.randomBytes(32).toString('hex'), 12
 );
+
+
+//login API
+app.post('/api/auth/login', async(req, res) =>{
+    const{ email, password } = req.body || {};
+
+    if(!validEmail(email) || 
+        typeof password !== 'string' || 
+        password.length === 0 || 
+        Buffer.byteLength(password, 'utf8') > 72){
+            return res.status(400).json({
+                message: "Invalid request"
+            });
+        }
+
+    try{
+        const [row] = await authDB.execute(
+            `SELECT user_id, email, password_hash, email_verified, account_status
+             FROM users
+             WHERE email = ?
+             LIMIT 1`,
+             [email.trim()]
+        );
+
+        const
+    }
+})
