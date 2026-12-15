@@ -10,6 +10,7 @@ const { profile } = require('console');
 const { bytes } = require('stream/consumers');
 const { emit } = require('cluster');
 const { auth } = require('express-openid-connect');
+const { AsyncLocalStorage } = require('async_hooks');
 
 const app = express();
 const PORT = process.env.AUTH_API_PORT || 4000;
@@ -160,3 +161,22 @@ app.post('/api/auth/get-user', async(req, res) => {
     }
 });
 
+// Start authentication server
+async function startServer(){
+    try{
+        await authDB.query('SELECT 1');
+
+        console.log('Authentication database connect successfully');
+
+        app.listen(PORT, '127.0.0.1', () => {
+            console.log(`Authentication API running on http://127.0.0.1:${PORT}`);
+        });
+    }
+    catch(error){
+        console.log(`Authentication database connection fail:`, error.code);
+        await authDB.end();
+        process.exit(1);
+    }
+}
+
+startServer();
