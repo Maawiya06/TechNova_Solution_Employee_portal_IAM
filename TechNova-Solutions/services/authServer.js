@@ -113,7 +113,7 @@ app.post('/api/auth/login', async(req, res) =>{
         return res.status(200).json(userProfile(user));
     }
     catch(error){
-        console.log("Login database error: ", error.code);
+        console.error("Login database error: ", error.code);
 
         return res.status(500).json({
             message: "Internal Server error"
@@ -151,4 +151,12 @@ app.post('/api/auth/get-user', async(req, res) => {
 
         return res.status(200).json(userProfile(user));
     }
-})
+    catch(error){
+        console.error("Get User Database error: ", error.code);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+});
+
