@@ -93,6 +93,13 @@ app.post('/api/auth/login', async(req, res) =>{
              [email.trim()]
         );
 
-        const
+        const user = row[0];
+
+        const passwordMatch = await bcrypt.compare(
+            password,
+            user ? user.password_hash : dummyHash
+        );
+
+
     }
-})
+});
