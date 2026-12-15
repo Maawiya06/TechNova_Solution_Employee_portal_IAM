@@ -121,3 +121,16 @@ app.post('/api/auth/login', async(req, res) =>{
     }
 });
 
+
+// get user API
+app.post('/api/auth/get-user', async(req, res) => {
+    const { email } = req.body || {};
+
+    if(!validEmail(email)){
+        return res.status(400).json({
+            message: "Invalid request"
+        });
+    }
+
+    
+})
