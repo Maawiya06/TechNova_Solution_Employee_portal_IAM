@@ -40,7 +40,7 @@ async function StartServer(){
         console.log('MySql database connect successfully');
 
         app.listen(PORT, () => {
-            console.log(`TechNova Solution is running on http://localhost:${PORT}`);
+            console.log(`TechNova Solution is running on http://localhost:${PORT}`); 
         });
     }
     catch(error){
