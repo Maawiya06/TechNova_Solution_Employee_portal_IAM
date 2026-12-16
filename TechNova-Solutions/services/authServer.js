@@ -173,7 +173,7 @@ async function startServer() {
 
         app.listen(PORT, '127.0.0.1', () => {
             console.log(
-                `Authentication API running on http://127.0.0.1:${PORT}`
+                `Authentication API running on http://127.0.0.1:${PORT}`  
             );
         });
 
@@ -184,4 +184,4 @@ async function startServer() {
     }
 }
 
-startServer();
+startServer();  
