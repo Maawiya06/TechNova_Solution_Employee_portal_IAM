@@ -6,6 +6,7 @@ const { auth, requiresAuth } = require('express-openid-connect');
 require('dotenv').config();
 
 const db = require('./config/db');
+const { emitWarning } = require("process");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -76,8 +77,13 @@ app.get('/api/employee/profile', requiresAuth(), async (req, res) =>{
             });
         }
 
-        
+        return res.json({
+            ...rows[0],
+            email: req.oidc.user.email
+        });
     }
+
+    
 })
 
 // start application
