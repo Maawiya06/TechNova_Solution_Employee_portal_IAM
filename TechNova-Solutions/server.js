@@ -29,9 +29,15 @@ app.use(auth({
 app.use(express.static(path.join(__dirname, 'public')));
 
 // protected employee route
+// app.get('/home', requiresAuth(), (req, res) => {
+//     res.send('Authentication successfull');
+// })
+
 app.get('/home', requiresAuth(), (req, res) => {
-    res.send('Authentication successfull');
-})
+    res.set('Cache-Control', 'no-store');
+    //res.json(req.oidc.user);
+    res.sendFile(path.join(__dirname, 'views', 'home.html'));
+});
 
 // start application
 async function StartServer(){
