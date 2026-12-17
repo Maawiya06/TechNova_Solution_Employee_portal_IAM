@@ -69,6 +69,14 @@ app.get('/api/employee/profile', requiresAuth(), async (req, res) =>{
             LIMIT 1`,
             [userId]
         );
+
+        if(rows.length === 0){
+            return res.status(403).json({
+                message: "Employee profile not found"
+            });
+        }
+
+        
     }
 })
 
