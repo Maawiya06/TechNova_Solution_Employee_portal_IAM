@@ -82,9 +82,15 @@ app.get('/api/employee/profile', requiresAuth(), async (req, res) =>{
             email: req.oidc.user.email
         });
     }
+    catch(error){
+        console.error('Employee profile error:', error.code);
 
-    
-})
+        return res.status(500).json({
+            message: "Unable to retrive employee profile"
+        });
+    }
+
+});
 
 // start application
 async function StartServer(){
