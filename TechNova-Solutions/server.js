@@ -39,6 +39,30 @@ app.get('/home', requiresAuth(), (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'home.html'));
 });
 
+app.get('/api/employee/profile', requiresAuth(), async (req, res) =>{
+    res.set('Cache-control', 'no-store');
+
+    try{
+        const subject = req.oidc.user.sub;
+
+        const match = /^auth0\|technova-([1-9]\d*)$/.exec(subject);
+
+        if(!match){
+            return res.status(403).json({
+                message: "Unauthorized employee identity"
+            });
+        }
+
+        const userId = Number(match[1]);
+
+        if(!Number.isSafeInteger(userId) || userId > 2147483647){
+            return res.status(403).json({
+                message: 'Invalid employee identity'
+            });
+        }
+    }
+})
+
 // start application
 async function StartServer(){
     try{
