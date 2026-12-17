@@ -34,12 +34,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 //     res.send('Authentication successfull');
 // })
 
+// home route
 app.get('/home', requiresAuth(), (req, res) => {
     res.set('Cache-Control', 'no-store');
     //res.json(req.oidc.user);
     res.sendFile(path.join(__dirname, 'views', 'home.html'));
 });
 
+// api/employee/profile route
 app.get('/api/employee/profile', requiresAuth(), async (req, res) =>{
     res.set('Cache-control', 'no-store');
 

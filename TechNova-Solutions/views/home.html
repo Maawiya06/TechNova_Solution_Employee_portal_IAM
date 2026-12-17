@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | TechNova Solutions</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <h2>TechNova Solutions</h2>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1 id="welcome-message">Welcome, Employee</h1>
+        <p>TechNova Employee Portal</p>
+
+        <p id="profile-message" role="status">
+            Loading employee profile...
+        </p>
+
+        <section class="employee-grid" id="employee-profile" hidden>
+
+            <div class="employee-card">
+                <h3>Employee ID</h3>
+                <p id="employee-id"></p>
+            </div>
+
+            <div class="employee-card">
+                <h3>Full Name</h3>
+                <p id="employee-name"></p>
+            </div>
+
+            <div class="employee-card">
+                <h3>Email Address</h3>
+                <p id="employee-email"></p>
+            </div>
+
+            <div class="employee-card">
+                <h3>Department</h3>
+                <p id="employee-department"></p>
+            </div>
+
+            <div class="employee-card">
+                <h3>Designation</h3>
+                <p id="employee-designation"></p>
+            </div>
+
+            <div class="employee-card">
+                <h3>Session Status</h3>
+                <p class="authenticated-status">Authenticated</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
