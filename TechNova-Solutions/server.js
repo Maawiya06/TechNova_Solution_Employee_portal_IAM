@@ -60,6 +60,15 @@ app.get('/api/employee/profile', requiresAuth(), async (req, res) =>{
                 message: 'Invalid employee identity'
             });
         }
+
+        const [rows] = await db.execute(
+            `SELECT employee_id, first_name, last_name,
+                    department, designation
+            FROM employee
+            WHERE user_id = ?
+            LIMIT 1`,
+            [userId]
+        );
     }
 })
 
