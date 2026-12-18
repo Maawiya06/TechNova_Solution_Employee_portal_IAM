@@ -30,11 +30,9 @@ async function loadEmployeeProfile() {
 
         document.getElementById('employee-id').textContent = employee.employee_id;
 
-        document.getElementById('employee-name').textContent =
-            fullName;
+        document.getElementById('employee-name').textContent = fullName;
 
-        document.getElementById('employee-email').textContent =
-            employee.email || 'Not available';
+        document.getElementById('employee-email').textContent = employee.email || 'Not available';
 
         document.getElementById('employee-department').textContent =
             employee.department || 'Not assigned';
