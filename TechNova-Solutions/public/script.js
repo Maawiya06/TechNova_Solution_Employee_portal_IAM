@@ -53,4 +53,4 @@ async function loadEmployeeProfile() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', loadEmployeeProfile);
+document.addEventListener('DOMContentLoaded', loadEmployeeProfile); 
