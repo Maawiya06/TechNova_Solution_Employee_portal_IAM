@@ -76,7 +76,6 @@ body.dashboard-page {
 .dashboard-header h2 {
     margin: 0;
 }
-
 .logout-btn {
     padding: 10px 20px;
     background: #dc2626;
@@ -84,17 +83,14 @@ body.dashboard-page {
     text-decoration: none;
     border-radius: 6px;
 }
-
 .logout-btn:hover {
     background: #b91c1c;
 }
-
 .dashboard-container {
     max-width: 1100px;
     margin: 40px auto;
     padding: 20px;
 }
-
 .employee-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
