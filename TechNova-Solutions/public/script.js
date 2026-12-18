@@ -34,11 +34,9 @@ async function loadEmployeeProfile() {
 
         document.getElementById('employee-email').textContent = employee.email || 'Not available';
 
-        document.getElementById('employee-department').textContent =
-            employee.department || 'Not assigned';
+        document.getElementById('employee-department').textContent = employee.department || 'Not assigned';
 
-        document.getElementById('employee-designation').textContent =
-            employee.designation || 'Not assigned';
+        document.getElementById('employee-designation').textContent = employee.designation || 'Not assigned';
 
         message.hidden = true;
         profile.hidden = false;
