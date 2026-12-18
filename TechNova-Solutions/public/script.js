@@ -26,11 +26,9 @@ async function loadEmployeeProfile() {
 
         const fullName = `${employee.first_name} ${employee.last_name}`;
 
-        document.getElementById('welcome-message').textContent =
-            `Welcome, ${fullName}!`;
+        document.getElementById('welcome-message').textContent = `Welcome, ${fullName}!`;
 
-        document.getElementById('employee-id').textContent =
-            employee.employee_id;
+        document.getElementById('employee-id').textContent = employee.employee_id;
 
         document.getElementById('employee-name').textContent =
             fullName;
