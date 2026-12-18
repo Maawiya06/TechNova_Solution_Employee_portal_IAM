@@ -57,7 +57,6 @@ p {
 
 
 /* Employee Dashboard */
-
 body.dashboard-page {
     display: block;
     margin: 0;
@@ -66,7 +65,6 @@ body.dashboard-page {
     color: #1e293b;
     font-family: Arial, sans-serif;
 }
-
 .dashboard-header {
     display: flex;
     justify-content: space-between;
@@ -75,7 +73,6 @@ body.dashboard-page {
     background: #0f172a;
     color: white;
 }
-
 .dashboard-header h2 {
     margin: 0;
 }
