@@ -1,11 +1,10 @@
-const express = require("express");
-const path = require("path");
-const{ auth, requireAuth } = require("express-openid-connect");
+const express = require('express');
+const path = require('path');
+const { auth, requiresAuth } = require('express-openid-connect');
 
 require('dotenv').config({
     path: path.join(__dirname, '.env')
 });
-
 
 const app = express();
 const PORT = process.env.ADMIN_PORT || 5000;
@@ -13,7 +12,6 @@ const PORT = process.env.ADMIN_PORT || 5000;
 app.disable('x-powered-by');
 
 app.use(auth({
-
     authRequired: false,
     auth0Logout: true,
 
@@ -50,18 +48,17 @@ app.use(auth({
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/admin', requireAuth(), (req, res) => {
-    
-    res.set('Cache-control', 'no-store');
+app.get('/admin', requiresAuth(), (req, res) => {
+
+    res.set('Cache-Control', 'no-store');
 
     res.json({
         message: 'Authentication successful',
         subject: req.oidc.user.sub,
         email: req.oidc.user.email
     });
-
 });
 
 app.listen(PORT, '127.0.0.1', () => {
-    console.log(`TechNova Admin Portal Running on http://localhost:${PORT}`);
+    console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });
