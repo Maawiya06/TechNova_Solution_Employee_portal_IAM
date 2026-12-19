@@ -62,3 +62,6 @@ app.get('/admin', requireAuth(), (req, res) => {
 
 });
 
+app.listen(PORT, '127.0.0.1', () => {
+    console.log(`TechNova Admin Portal Running on http://localhost:${PORT}`);
+});
