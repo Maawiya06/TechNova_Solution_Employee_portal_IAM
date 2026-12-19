@@ -12,7 +12,7 @@ const PORT = process.env.ADMIN_PORT || 5000;
 
 app.disable('x-powered-by');
 
-app.user(auth ({
+app.use(auth({
 
     authRequired: false,
     auth0Logout: true,
