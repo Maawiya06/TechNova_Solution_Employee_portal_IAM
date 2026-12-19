@@ -12,3 +12,21 @@ const PORT = process.env.ADMIN_PORT || 5000;
 
 app.disable('x-powered-by');
 
+app.user(auth ({
+
+    authRequired: false,
+    auth0Logout: true,
+
+    secret: process.env.ADMIN_AUTH0_SECRET,
+    baseURL: process.env.ADMIN_AUTH0_BASE_URL,
+    clientID: process.env.ADMIN_AUTH0_CLIENT_ID,
+    clientSecret: process.env.ADMIN_AUTH0_CLIENT_SECRET,
+    issuerBaseURL: process.env.ADMIN_AUTH0_ISSUER_BASE_URL,
+
+    session: {
+        name: 'technova_admin_session',
+        rolling: false,
+        absoluteDuration: 900
+    },
+    
+}));
