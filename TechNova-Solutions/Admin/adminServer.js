@@ -47,3 +47,18 @@ app.user(auth ({
         prompt: 'login'
     }
 }));
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/admin', requireAuth(), (req, res) => {
+    
+    res.set('Cache-control', 'no-store');
+
+    res.json({
+        message: 'Authentication successful',
+        subject: req.oidc.user.sub,
+        email: req.oidc.user.email
+    });
+
+});
+
