@@ -28,5 +28,22 @@ app.user(auth ({
         rolling: false,
         absoluteDuration: 900
     },
-    
+
+    authorizationParams: {
+        response_type: 'code',
+        audience: process.env.ADMIN_API_AUDIENCE,
+        scope: [
+            'openid',
+            'profile',
+            'email',
+            'create:employees',
+            'read:employees',
+            'update:employees',
+            'activate:employees',
+            'deactivate:employees',
+            'read:audit_logs'
+        ].join(' '),
+        connection: 'TechNova-Admin-DB',
+        prompt: 'login'
+    }
 }));
