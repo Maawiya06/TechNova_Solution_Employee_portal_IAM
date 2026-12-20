@@ -39,3 +39,19 @@ function verifyAdministrator(req, res, next){
     next();
 } 
 
+function requirePermission(permission){
+    return (req, res, next) => {
+        const permissions = req.auth.payload.permissions;
+
+        if(!Array.isArray(permissions) || !permissions.includes(permission)){
+            return res.status(403).json({
+                message: "Insufficent Permission"
+            });
+        }
+        
+        next();
+    };
+}
+
+
+
