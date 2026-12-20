@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const{ auth, requiredScopes } = require('express-oauth2-jwt-bearer');
+const { stat } = require('fs');
 
 const app = express();
 const PORT = process.env.MANAGEMENT_PORT || 6000;
@@ -66,3 +67,21 @@ app.get('/api/management/test', validateToken, verifyAdministrator,
         }
     );
 
+app.use((err, req, res, next) => {
+
+    const status = err.status || err.statusCode;
+
+    if(status === 401 || status === 403){
+        if(err.headers){
+            res.set(err.headers);
+        }
+
+        return res.status(status).json({
+            message: status === 401
+                ? 'Invalid or missing access token'
+                : 'Insufficient access rights'
+        });
+    }
+
+    
+})
