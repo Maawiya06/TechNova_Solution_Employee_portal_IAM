@@ -53,5 +53,16 @@ function requirePermission(permission){
     };
 }
 
+app.get('/api/management/test', validateToken, verifyAdministrator, 
+              requiredScopes('read:employees'), requirePermission('read:employees'),(req, res) => {
 
+                res.set('Cache-Control', 'no-store');
+
+                res.json({
+                    message: "Management API Access grant",
+                    administrator: req.auth.payload.sub,
+                    performance: 'read:employees'
+                });
+        }
+    );
 
