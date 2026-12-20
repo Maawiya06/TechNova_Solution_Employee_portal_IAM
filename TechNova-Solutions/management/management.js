@@ -83,5 +83,10 @@ app.use((err, req, res, next) => {
         });
     }
 
-    
-})
+    console.error("Management API error: ", error.name);
+
+    res.status(500).json({
+        message: 'Internal server error'
+    });
+});
+
