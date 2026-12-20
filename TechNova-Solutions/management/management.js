@@ -14,3 +14,14 @@ const requiredConfig = [
     'MANAGEMENT_ADMIN_USER_ID'
 ];
 
+for(const key of requiredConfig){
+    if(!process.env[key]){
+        throw new Error(`Missing configuration: ${key}`);
+    }
+}
+
+const validateToken = auth({
+    issuerBaseURL: process.env.MANAGEMENT_AUTH0_ISSUER_BASE_URL,
+    audience: process.env.MANAGEMENT_API_AUDIENCE,
+    tokenSigningAlg: 'RS256'
+});
