@@ -25,3 +25,17 @@ const validateToken = auth({
     audience: process.env.MANAGEMENT_API_AUDIENCE,
     tokenSigningAlg: 'RS256'
 });
+
+function verifyAdministrator(req, res, next){
+
+    const payload = req.auth.payload;
+
+    if(payload.azp !== process.env.MANAGEMENT_ADMIN_CLIENT_ID || payload.azp !== process.env.MANAGEMENT_ADMIN_USER_ID){
+        return res.status(403).json({
+            message: "Unauthorized administrator idnetity"
+        });
+    }
+
+    next();
+} 
+
