@@ -1,4 +1,3 @@
-
 async function loadEmployeeProfile() {
     const message = document.getElementById('profile-message');
     const profile = document.getElementById('employee-profile');

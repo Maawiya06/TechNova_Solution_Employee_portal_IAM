@@ -1,7 +1,10 @@
 const express = require('express');
 const path = require('path');
 const{ auth, requiredScopes } = require('express-oauth2-jwt-bearer');
-const { stat } = require('fs');
+
+require('dotenv').config({
+    path: path.join(__dirname, '.env')
+});
 
 const app = express();
 const PORT = process.env.MANAGEMENT_PORT || 6000;
@@ -91,5 +94,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, '127.0.0.1', () => {
-    console.log('Management API running on http://127.0.0.1:${PORT}');
-});
+    console.log(`Management API running on http://127.0.0.1:${PORT}`);
+})

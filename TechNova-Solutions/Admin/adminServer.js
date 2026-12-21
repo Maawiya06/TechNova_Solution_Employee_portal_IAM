@@ -59,6 +59,16 @@ app.get('/admin', requiresAuth(), (req, res) => {
     });
 });
 
+// for integrating admin portal to management api
+app.get('/admin/test-api', requiresAuth(), async(req, res) => {
+
+    res.set('Cache-Control', 'no-store');
+
+    try{
+        const accessToken = req.oidc.accessToken;
+    }
+});
+
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });
