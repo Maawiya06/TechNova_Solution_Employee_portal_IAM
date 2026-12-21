@@ -66,6 +66,14 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
 
     try{
         const accessToken = req.oidc.accessToken;
+
+        if(!accessToken || !accessToken.access_token || accessToken.isExpired()){
+            return res.status(401).json({
+                message: "Access token mission or expiration. please log in again."
+            });
+        }
+
+        
     }
 });
 
