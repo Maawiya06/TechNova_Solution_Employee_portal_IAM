@@ -92,7 +92,11 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
         return res.status(response.status).json(data);
     }
     catch(error){
-        
+        console.log("Management API request failed: ", error.name);
+
+        return res.status(502).json({
+            message: "Unable to communicate with Management API"
+        });
     }
 });
 
