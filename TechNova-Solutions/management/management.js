@@ -7,7 +7,7 @@ require('dotenv').config({
 });
 
 const app = express();
-const PORT = process.env.MANAGEMENT_PORT || 6000;
+const PORT = process.env.MANAGEMENT_PORT || 6001;
 
 app.disable('x-powered-by');
 
@@ -34,7 +34,7 @@ function verifyAdministrator(req, res, next){
 
     const payload = req.auth.payload;
 
-    if(payload.azp !== process.env.MANAGEMENT_ADMIN_CLIENT_ID || payload.azp !== process.env.MANAGEMENT_ADMIN_USER_ID){
+    if(payload.azp !== process.env.MANAGEMENT_ADMIN_CLIENT_ID || payload.sub !== process.env.MANAGEMENT_ADMIN_USER_ID){
         return res.status(403).json({
             message: "Unauthorized administrator idnetity"
         });

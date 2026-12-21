@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+//requiresAuth()->Requires an authenticated application session
 const { auth, requiresAuth } = require('express-openid-connect');
 
 require('dotenv').config({
@@ -74,11 +75,13 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
             });
         }
 
+        //fetch()->Sends an HTTP request to the Management API
         const response = await fetch(
             `${process.env.MANAGEMENT_API_BASE_URL}/api/management/test`,
             {
                 method: 'GET',
                 headers: {
+                    //Authorization: Bearer->Presents the OAuth access token
                     Authorization: `Bearer ${accessToken.access_token}`,
                     Accept: 'application/json'
                 },
@@ -93,6 +96,9 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
     }
     catch(error){
         console.log("Management API request failed: ", error.name);
+        // console.error('Error name:', error.name);
+        // console.error('Error message:', error.message);
+        // console.error('Error cause:', error.cause?.code);
 
         return res.status(502).json({
             message: "Unable to communicate with Management API"
