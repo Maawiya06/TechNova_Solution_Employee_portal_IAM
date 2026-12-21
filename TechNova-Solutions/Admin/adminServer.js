@@ -86,6 +86,13 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
                 signal: AbortSignal.timeout(5000)
             }
         );
+
+        const data = await response.json();
+
+        return res.status(response.status).json(data);
+    }
+    catch(error){
+        
     }
 });
 
