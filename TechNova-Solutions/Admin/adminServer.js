@@ -65,6 +65,7 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
     res.set('Cache-Control', 'no-store');
 
     try{
+        // extract access token
         const accessToken = req.oidc.accessToken;
 
         if(!accessToken || !accessToken.access_token || accessToken.isExpired()){
@@ -73,7 +74,18 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
             });
         }
 
-        
+        const response = await fetch(
+            `${process.env.MANAGEMENT_API_BASE_URL}/api/management/test`,
+            {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${accessToken.access_token}`,
+                    Accept: 'application/json'
+                },
+                redirect: 'error',
+                signal: AbortSignal.timeout(5000)
+            }
+        );
     }
 });
 
