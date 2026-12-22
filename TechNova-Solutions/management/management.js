@@ -6,6 +6,10 @@ require('dotenv').config({
     path: path.join(__dirname, '.env')
 });
 
+// managementDB configuration
+const managementDB = require('../config/managementDB');
+
+//--------------------------------------------------------------------------------
 const app = express();
 const PORT = process.env.MANAGEMENT_PORT || 6001;
 

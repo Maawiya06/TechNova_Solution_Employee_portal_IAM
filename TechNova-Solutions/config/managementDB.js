@@ -13,3 +13,4 @@ const managementDb = mysql.createPool({
     queueLimit: 20
 });
 
+module.exports = managementDb;
