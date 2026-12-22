@@ -111,5 +111,11 @@ async function startServer(){
             console.log(`Management API running on http://127.0.0.1:${PORT}`);
         });
     }
-    
+    catch(error){
+        console.log('Management database connetion failed:', error.code);
+        await managementDB.end();
+        process.exit(1);
+    }
 }
+
+startServer();
