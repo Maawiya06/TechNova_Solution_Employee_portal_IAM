@@ -8,5 +8,8 @@ const managementDb = mysql.createPool({
     password: process.env.MANAGEMENT_DB_PASSWORD,
     database: process.env.MANAGEMENT_DB_NAME,
 
-    
-})
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 20
+});
+
