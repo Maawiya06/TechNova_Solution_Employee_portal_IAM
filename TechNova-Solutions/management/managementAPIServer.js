@@ -62,15 +62,45 @@ function requirePermission(permission){
 }
 
 app.get('/api/management/test', validateToken, verifyAdministrator, 
-              requiredScopes('read:employees'), requirePermission('read:employees'),(req, res) => {
+              requiredScopes('read:employees'), requirePermission('read:employees'),
+              
+              async (req, res) => {
 
                 res.set('Cache-Control', 'no-store');
 
-                res.json({
-                    message: "Management API Access grant",
-                    administrator: req.auth.payload.sub,
-                    performance: 'read:employees'
-                });
+                try{
+
+                    const [employee] = await managementDB.execute(`
+                        SELECT 
+                            e.employee_id,
+                            e.first_name,
+                            e.last_name,
+                            u.email,
+                            e.department,
+                            e.destination,
+                            u.email_verified,
+                            u.account_status,
+                            u.created_at
+                        FROM employee e
+                        INNER JOIN users u
+                              ON e.user_id = u.user_id
+                        ORDER BY e.employee_id ASC
+                        LIMIT 100
+                        `);
+
+                    return res.status(200).json({
+                        message: 'Employee retrieved successfully',
+                        count: employee.length,
+                        employees: employee;
+                    });
+                }
+                catch(error){
+                    console.error('Employee retrieved failed:', error.code);
+
+                    return res.status(500).json({
+                        message: 'Unable to retrived employees'
+                    });
+            }
         }
     );
 
