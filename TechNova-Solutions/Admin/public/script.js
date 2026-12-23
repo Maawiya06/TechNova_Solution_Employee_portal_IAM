@@ -1,36 +1,40 @@
+
 let employees = [];
 
-const table = document.getElementById('emaployee-table');
+const table = document.getElementById('employee-table');
 const tableBody = document.getElementById('employee-table-body');
 const statusMessage = document.getElementById('status-message');
 const searchInput = document.getElementById('employee-search');
 const statusFilter = document.getElementById('status-filter');
 
-function updateStatistics(){
+function updateStatistics() {
 
     const activeEmployees = employees.filter(
         employee => employee.account_status === 'active'
     ).length;
 
     const inactiveEmployees = employees.filter(
-        employee = employee.account_status === 'inactive'
+        employee => employee.account_status === 'inactive'
     ).length;
 
+    document.getElementById('total-employees').textContent =
+        employees.length;
 
-    document.getElementById('total-employees').textContent = employees.length;
+    document.getElementById('active-employees').textContent =
+        activeEmployees;
 
-    document.getElementById('active-employees').textContent = activeEmployees;
-
-    document.getElementById('inactive-employees').textContent = inactiveEmployees;
+    document.getElementById('inactive-employees').textContent =
+        inactiveEmployees;
 }
 
-function renderEmployee(records){
+function renderEmployees(records) {
 
     tableBody.replaceChildren();
 
     statusMessage.classList.remove('error');
 
-    if(records.length === 0){
+    if (records.length === 0) {
+
         table.hidden = true;
         statusMessage.textContent = 'No matching employees found.';
         return;
@@ -40,57 +44,66 @@ function renderEmployee(records){
 
         const row = document.createElement('tr');
 
-        const verified = employee.email_verified == true || employee.email_verified === 1;
+        const verified =
+            employee.email_verified === true ||
+            employee.email_verified === 1;
 
         const values = [
-                        employee.employee_id,
-                        `${employee.first_name} ${employee.last_name}`,
-                        employee.email,
-                        employee.department,
-                        employee.designation,
-                        verified ? 'Verified' : 'Not Verified'
-                      ];
+            employee.employee_id,
+            `${employee.first_name} ${employee.last_name}`,
+            employee.email,
+            employee.department,
+            employee.designation,
+            verified ? 'Verified' : 'Not Verified'
+        ];
 
-                    values.forEach(value => {
-                        const cell = document.createElement('td');
-                        cell.textContent = value ?? 'N/A';
-                        row.appendChild(cell);
-                    });
+        values.forEach(value => {
 
-                    const statusCell = document.createElement('td');
-                    const badge = document.createElement('span');
+            const cell = document.createElement('td');
 
-                    badge.classList.add('status-badge');
+            cell.textContent = value ?? 'N/A';
 
-                    if(employee.account_status === 'active'){
-                        badge.textContent = 'Active';
-                        badge.classList.add('status-active');
-                    }
-                    else if(employee.account_status === 'inactive'){
-                        badge.textContent = 'Inactive';
-                        badge.classList.add('status-Inactive');
-                    }
-                    else{
-                        badge.textContent = 'Unknown';
-                        badge.classList.add('status-unknown');
-                    }
+            row.appendChild(cell);
+        });
 
-                    statusCell.appendChild(badge);
-                    row.appendChild(statusCell);
-                    tableBody.appendChild(row);
+        const statusCell = document.createElement('td');
+        const badge = document.createElement('span');
+
+        badge.classList.add('status-badge');
+
+        if (employee.account_status === 'active') {
+
+            badge.textContent = 'Active';
+            badge.classList.add('status-active');
+
+        } else if (employee.account_status === 'inactive') {
+
+            badge.textContent = 'Inactive';
+            badge.classList.add('status-inactive');
+
+        } else {
+
+            badge.textContent = 'Unknown';
+            badge.classList.add('status-unknown');
+        }
+
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        tableBody.appendChild(row);
     });
 
     table.hidden = false;
-    statusMessage.textContent = `Showing ${records.length} of ${employees.length} loaded employees`;
+
+    statusMessage.textContent =
+        `Showing ${records.length} of ${employees.length} loaded employees`;
 }
 
-
-function filterEmployees(){
+function filterEmployees() {
 
     const search = searchInput.value.toLowerCase().trim();
     const status = statusFilter.value;
 
-    const filterEmployees = employees.filter(employee =>{
+    const filteredEmployees = employees.filter(employee => {
 
         const searchableText = [
             employee.employee_id,
@@ -99,20 +112,23 @@ function filterEmployees(){
             employee.email,
             employee.department,
             employee.designation
-        ].join(' ').toLocaleLowerCase();
+        ].join(' ').toLowerCase();
 
         const matchesSearch = searchableText.includes(search);
 
-        const matchesStatus = status === 'all' || employee.account_status === status;
+        const matchesStatus =
+            status === 'all' ||
+            employee.account_status === status;
+
         return matchesSearch && matchesStatus;
     });
 
-    renderEmployees(filterEmployees);
+    renderEmployees(filteredEmployees);
 }
 
-async function loadEmployees(){
+async function loadEmployees() {
 
-    try{
+    try {
 
         const response = await fetch('/admin/employees', {
             method: 'GET',
@@ -123,27 +139,28 @@ async function loadEmployees(){
             }
         });
 
-        if(response.status === 401){
+        if (response.status === 401) {
             throw new Error('Session expired. Please log in again.');
         }
 
-        if(response.status === 403){
+        if (response.status === 403) {
             throw new Error('You do not have permission to view employees.');
         }
 
-        if(!response.ok){
-            throw new Error('Unable to retrieved employee records.');
+        if (!response.ok) {
+            throw new Error('Unable to retrieve employee records.');
         }
 
-        const contentType = response.headers.get('content-type') || '';
+        const contentType =
+            response.headers.get('content-type') || '';
 
-        if(!contentType.includes('application/json')){
-            throw new Error('Unexpected server response. Please log in again');
+        if (!contentType.includes('application/json')) {
+            throw new Error('Unexpected server response. Please log in again.');
         }
 
         const data = await response.json();
 
-        if(!Array.isArray(data.employees)){
+        if (!Array.isArray(data.employees)) {
             throw new Error('Invalid employee data received.');
         }
 
@@ -155,8 +172,7 @@ async function loadEmployees(){
         searchInput.disabled = false;
         statusFilter.disabled = false;
 
-    }
-    catch(error){
+    } catch (error) {
 
         employees = [];
 
@@ -165,10 +181,10 @@ async function loadEmployees(){
 
         statusMessage.classList.add('error');
 
-        statusMessage.textContent = 
-                    error instanceof TypeError 
-                    ? 'Request failed. Check your session and API connection.'
-                    : error.message;
+        statusMessage.textContent =
+            error instanceof TypeError
+                ? 'Request failed. Check your session and API connection.'
+                : error.message;
 
         searchInput.disabled = true;
         statusFilter.disabled = true;
@@ -177,7 +193,6 @@ async function loadEmployees(){
 
 searchInput.disabled = true;
 statusFilter.disabled = true;
-
 
 searchInput.addEventListener('input', filterEmployees);
 statusFilter.addEventListener('change', filterEmployees);
