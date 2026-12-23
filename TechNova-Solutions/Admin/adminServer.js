@@ -119,7 +119,19 @@ app.get('/admin/employees', requiresAuth(), async(req, res) => {
                 message: 'Please login again'
             });
         }
-        
+
+        const response = await fetch(
+            `${process.env.MANAGEMENT_API_BASE_URL}/api/management/employees`,
+            {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${accessToken.access_token}`,
+                    Accept: 'Application/json'
+                },
+                redirect: 'error',
+                signal: AbortSignal.timeout(5000)
+            }
+        );
     }
 })
 app.listen(PORT, '127.0.0.1', () => {
