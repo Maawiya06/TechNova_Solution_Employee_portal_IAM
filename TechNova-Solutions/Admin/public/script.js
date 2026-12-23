@@ -104,5 +104,8 @@ function filterEmployees(){
         const matchesSearch = searchableText.includes(search);
 
         const matchesStatus = status === 'all' || employee.account_status === status;
+        return matchesSearch && matchesStatus;
     });
+
+    renderEmployees(filterEmployees);
 }
