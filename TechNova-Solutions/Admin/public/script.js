@@ -24,3 +24,62 @@ function updateStatistics(){
     document.getElementById('inactive-employees').textContent = inactiveEmployees;
 }
 
+function renderEmployee(records){
+
+    tableBody.replaceChildren();
+
+    statusMessage.classList.remove('error');
+
+    if(records.length === 0){
+        table.hidden = true;
+        statusMessage.textContent = 'No matching employees found.';
+        return;
+    }
+
+    records.forEach(employee => {
+
+        const row = document.createElement('tr');
+
+        const verified = employee.email_verified == true || employee.email_verified === 1;
+
+        const values = [
+                        employee.employee_id,
+                        `${employee.first_name} ${employee.last_name}`,
+                        employee.email,
+                        employee.department,
+                        employee.designation,
+                        verified ? 'Verified' : 'Not Verified'
+                      ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement('td');
+                        cell.textContent = value ?? 'N/A';
+                        row.appendChild(cell);
+                    });
+
+                    const statusCell = document.createElement('td');
+                    const badge = document.createElement('span');
+
+                    badge.classList.add('status-badge');
+
+                    if(employee.account_status === 'active'){
+                        badge.textContent = 'Active';
+                        badge.classList.add('status-active');
+                    }
+                    else if(employee.account_status === 'inactive'){
+                        badge.textContent = 'Inactive';
+                        badge.classList.add('status-Inactive');
+                    }
+                    else{
+                        badge.textContent = 'Unknown';
+                        badge.classList.add('status-unknown');
+                    }
+
+                    statusCell.appendChild(badge);
+                    row.appendChild(statusCell);
+                    tableBody.appendChild(row);
+    });
+
+    table.hidden = false;
+    statusMessage.textContent = `Showing ${records.length} of ${employees.length} loaded employees`;
+}
