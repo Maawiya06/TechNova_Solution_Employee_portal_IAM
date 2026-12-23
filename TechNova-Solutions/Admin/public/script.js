@@ -109,3 +109,26 @@ function filterEmployees(){
 
     renderEmployees(filterEmployees);
 }
+
+async function loadEmployees(){
+
+    try{
+
+        const response = await fetch('/admin/employees', {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: {
+                Accept: 'application/json'
+            }
+        });
+
+        if(response.status === 401){
+            throw new Error('Session expired. Please log in again.');
+        }
+
+        if(response.status === 403){
+            throw new Error('You do not have permission to view employees.');
+        }
+    }
+}
