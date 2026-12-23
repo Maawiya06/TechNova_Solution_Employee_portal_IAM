@@ -83,3 +83,24 @@ function renderEmployee(records){
     table.hidden = false;
     statusMessage.textContent = `Showing ${records.length} of ${employees.length} loaded employees`;
 }
+
+
+function filterEmployees(){
+
+    const search = searchInput.value.toLowerCase().trim();
+    const status = statusFilter.value;
+
+    const filterEmployees = employees.filter(employee =>{
+
+        const searchableText = [
+            employee.employee_id,
+            employee.first_name,
+            employee.last_name,
+            employee.email,
+            employee.department,
+            employee.designation
+        ].join(' ').toLocaleLowerCase();
+
+        
+    })
+}
