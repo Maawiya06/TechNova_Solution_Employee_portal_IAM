@@ -101,6 +101,8 @@ function filterEmployees(){
             employee.designation
         ].join(' ').toLocaleLowerCase();
 
-        
-    })
+        const matchesSearch = searchableText.includes(search);
+
+        const matchesStatus = status === 'all' || employee.account_status === status;
+    });
 }
