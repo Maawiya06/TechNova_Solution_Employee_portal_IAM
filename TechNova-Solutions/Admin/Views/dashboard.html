@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TechNova Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>TechNova Solutions</h1>
+            <p>Identity Administration Portal</p>
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h2>Welcome, Administrator</h2>
+            <p>Manage employee identities and account information.</p>
+        </section>
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <p>Employees Loaded</p>
+                <h2 id="total-employees">--</h2>
+            </div>
+
+            <div class="stat-card active-card">
+                <p>Active Accounts</p>
+                <h2 id="active-employees">--</h2>
+            </div>
+
+            <div class="stat-card inactive-card">
+                <p>Inactive Accounts</p>
+                <h2 id="inactive-employees">--</h2>
+            </div>
+
+        </section>
+
+        <section class="directory-section">
+
+            <h2>Employee Directory</h2>
+
+            <div class="directory-controls">
+
+                <input
+                    type="search"
+                    id="employee-search"
+                    placeholder="Search employees..."
+                    aria-label="Search employees"
+                >
+
+                <select id="status-filter"
+                        aria-label="Filter account status">
+
+                    <option value="all">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+
+                </select>
+
+            </div>
+
+            <p id="status-message" role="status">
+                Loading employee records...
+            </p>
+
+            <div class="table-container">
+
+                <table id="employee-table" hidden>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Email Verified</th>
+                            <th>Account Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employee-table-body"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        TechNova Solutions | Identity Administration
+    </footer>
+
+</body>
+</html>

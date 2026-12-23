@@ -53,11 +53,15 @@ app.get('/admin', requiresAuth(), (req, res) => {
 
     res.set('Cache-Control', 'no-store');
 
-    res.json({
-        message: 'Authentication successful',
-        subject: req.oidc.user.sub,
-        email: req.oidc.user.email
-    });
+    // res.json({
+    //     message: 'Authentication successful',
+    //     subject: req.oidc.user.sub,
+    //     email: req.oidc.user.email
+    // });
+
+    res.sendFile(
+        path.join(__dirname, 'views', 'dashboard.html')
+    );
 });
 
 // for integrating admin portal to management api
