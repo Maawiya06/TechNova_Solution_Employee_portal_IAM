@@ -113,6 +113,13 @@ app.get('/admin/employees', requiresAuth(), async(req, res) => {
 
     try{
         const accessToken = req.oidc.accessToken;
+        
+        if(!accessToken || accessToken.access_token || accessToken.isExpired()){
+            return res.status(401).json({
+                message: 'Please login again'
+            });
+        }
+        
     }
 })
 app.listen(PORT, '127.0.0.1', () => {
