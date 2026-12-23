@@ -132,6 +132,13 @@ app.get('/admin/employees', requiresAuth(), async(req, res) => {
                 signal: AbortSignal.timeout(5000)
             }
         );
+
+        const data = await response.json();
+
+        return res.status(response.status).json(data);
+    }
+    catch(error){
+
     }
 })
 app.listen(PORT, '127.0.0.1', () => {
