@@ -91,7 +91,7 @@ app.get('/api/management/test', validateToken, verifyAdministrator,
                     return res.status(200).json({
                         message: 'Employee retrieved successfully',
                         count: employee.length,
-                        employees: employee;
+                        employees: employee
                     });
                 }
                 catch(error){
