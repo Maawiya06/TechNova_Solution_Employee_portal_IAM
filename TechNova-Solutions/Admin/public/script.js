@@ -130,5 +130,17 @@ async function loadEmployees(){
         if(response.status === 403){
             throw new Error('You do not have permission to view employees.');
         }
+
+        if(!response.ok){
+            throw new Error('Unable to retrieved employee records.');
+        }
+
+        const contentType = response.headers.get('content-type') || '';
+
+        if(!contentType.includes('application/json')){
+            throw new Error('Unexpected server response. Please log in again');
+        }
+
+        const data = await response.json();
     }
 }
