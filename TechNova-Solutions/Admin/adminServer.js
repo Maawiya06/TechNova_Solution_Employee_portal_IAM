@@ -107,16 +107,17 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
 });
 
 // connection of admin portal to employee
-app.get('/admin/employees', requiresAuth(), async(req, res) => {
+app.get('/admin/employees', requiresAuth(), async (req, res) => {
 
     res.set('Cache-Control', 'no-store');
 
-    try{
+    try {
+
         const accessToken = req.oidc.accessToken;
-        
-        if(!accessToken || accessToken.access_token || accessToken.isExpired()){
+
+        if (!accessToken || !accessToken.access_token || accessToken.isExpired()) {
             return res.status(401).json({
-                message: 'Please login again'
+                message: 'Please log in again'
             });
         }
 
@@ -126,21 +127,32 @@ app.get('/admin/employees', requiresAuth(), async(req, res) => {
                 method: 'GET',
                 headers: {
                     Authorization: `Bearer ${accessToken.access_token}`,
-                    Accept: 'Application/json'
+                    Accept: 'application/json'
                 },
                 redirect: 'error',
                 signal: AbortSignal.timeout(5000)
             }
         );
 
+        
+        console.log('Response URL:', response.url);
+        console.log('Response status:', response.status);
+        console.log('Content type:', response.headers.get('content-type'));
         const data = await response.json();
 
         return res.status(response.status).json(data);
-    }
-    catch(error){
 
+    } catch (error) {
+
+        console.error('Employee API request failed:',error.name);
+
+        return res.status(502).json({
+            message: 'Unable to communicate with Management API'
+        });
     }
-})
+});
+
+
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });

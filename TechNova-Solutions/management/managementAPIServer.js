@@ -8,6 +8,7 @@ require('dotenv').config({
 
 // managementDB configuration
 const managementDB = require('../config/managementDB');
+const { permission } = require('process');
 
 //--------------------------------------------------------------------------------
 const app = express();
@@ -60,8 +61,21 @@ function requirePermission(permission){
         next();
     };
 }
-
 app.get('/api/management/test', validateToken, verifyAdministrator, 
+         requiredScopes('read:employees'), requirePermission('read:employees'),
+        (req, res) => {
+            res.send('Cache-control', 'no-store');
+
+            res.json({
+                message: 'Management API access granted',
+                administrator: req.auth.payload.sub,
+                permission: 'read:employees'
+            });
+        }
+    );
+    
+// api for retrieved employee by managament API
+app.get('/api/management/employees', validateToken, verifyAdministrator, 
               requiredScopes('read:employees'), requirePermission('read:employees'),
               
               async (req, res) => {
@@ -70,14 +84,14 @@ app.get('/api/management/test', validateToken, verifyAdministrator,
 
                 try{
 
-                    const [employee] = await managementDB.execute(`
+                    const [employees] = await managementDB.execute(`
                         SELECT 
                             e.employee_id,
                             e.first_name,
                             e.last_name,
                             u.email,
                             e.department,
-                            e.destination,
+                            e.designation,
                             u.email_verified,
                             u.account_status,
                             u.created_at
@@ -90,12 +104,17 @@ app.get('/api/management/test', validateToken, verifyAdministrator,
 
                     return res.status(200).json({
                         message: 'Employee retrieved successfully',
-                        count: employee.length,
-                        employees: employee
+                        count: employees.length,
+                        employees: employees
                     });
                 }
                 catch(error){
-                    console.error('Employee retrieved failed:', error.code);
+                    //console.error('Employee retrieved failed:', error.code);
+
+                    console.error('Error name:', error.name);
+                    console.error('Error code:', error.code);
+                    console.error('Error message:', error.message);
+                    console.error('SQL state:', error.sqlState);
 
                     return res.status(500).json({
                         message: 'Unable to retrived employees'
@@ -104,6 +123,7 @@ app.get('/api/management/test', validateToken, verifyAdministrator,
         }
     );
 
+// global error-handling middleware
 app.use((err, req, res, next) => {
 
     const status = err.status || err.statusCode;
@@ -120,7 +140,8 @@ app.use((err, req, res, next) => {
         });
     }
 
-    console.error("Management API error: ", error.name);
+    console.error('Management API error:', err.name);
+    console.error('Error message:', err.message);
 
     res.status(500).json({
         message: 'Internal server error'
