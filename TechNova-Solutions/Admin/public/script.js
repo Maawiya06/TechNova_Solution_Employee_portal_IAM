@@ -142,5 +142,35 @@ async function loadEmployees(){
         }
 
         const data = await response.json();
+
+        if(!Array.isArray(data.employees)){
+            throw new Error('Invalid employee data received.');
+        }
+
+        employees = data.employees;
+
+        updateStatistics();
+        filterEmployees();
+
+        searchInput.disabled = false;
+        statusFilter.disabled = false;
+
+    }
+    catch(error){
+
+        employees = [];
+
+        tableBody.replaceChildren();
+        table.hidden = true;
+
+        statusMessage.classList.add('error');
+
+        statusMessage.textContent = 
+                    error instanceof TypeError 
+                    ? 'Request failed. Check your session and API connection.'
+                    : error.message;
+
+        searchInput.disabled = true;
+        statusFilter.disabled = true;
     }
 }
