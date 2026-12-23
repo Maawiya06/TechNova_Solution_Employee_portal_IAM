@@ -174,3 +174,12 @@ async function loadEmployees(){
         statusFilter.disabled = true;
     }
 }
+
+searchInput.disabled = true;
+statusFilter.disabled = true;
+
+
+searchInput.addEventListener('input', filterEmployees);
+statusFilter.addEventListener('change', filterEmployees);
+
+loadEmployees();
