@@ -92,6 +92,12 @@ function validateEmployeeInput(body){
         field => !allowedFields.includes(field)
     );
 
+    if(unexpectedFields.length > 0){
+        return{
+            error: 'Unexpected fields in request'
+        };
+    }
+
     
 }
 app.get('/api/management/test', validateToken, verifyAdministrator, 
