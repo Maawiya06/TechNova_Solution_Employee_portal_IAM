@@ -124,8 +124,20 @@ function validateEmployeeInput(body){
         }
     }
 
-    
+    employee.email = employee.email.toLowerCase();
+
+    const corporateEmailPattern = /^[a-z0-9._%+-]+@technova\.example$/;
+
+    if(!corporateEmailPattern.test(employee.email)){
+        return{
+            error: 'A valid TechNova corporate email is required'
+        };
+    }
+
+    return {employee};
 }
+
+// API Routes
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
         (req, res) => {
