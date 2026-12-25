@@ -79,7 +79,13 @@ function validateEmployeeInput(body){
         return {error: 'Invalid request body'};
     }
 
-    
+    const allowedFields = [
+        'first_name',
+        'last_name',
+        'email',
+        'department',
+        'designation'
+    ];
 }
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
