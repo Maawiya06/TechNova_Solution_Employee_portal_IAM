@@ -98,7 +98,17 @@ function validateEmployeeInput(body){
         };
     }
 
-    
+    const employee = {};
+
+    for(const field of allowedFields){
+        if(typeof body[field] !== 'string'){
+            return {
+                error: `${field} is required`
+            };
+        }
+
+        
+    }
 }
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
