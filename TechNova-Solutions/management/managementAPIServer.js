@@ -1,5 +1,9 @@
 const express = require('express');
 const path = require('path');
+
+const bcrypt = require('bcrypt');
+const crypto = require('crypto');
+
 const{ auth, requiredScopes } = require('express-oauth2-jwt-bearer');
 
 require('dotenv').config({
@@ -15,6 +19,11 @@ const app = express();
 const PORT = process.env.MANAGEMENT_PORT || 6001;
 
 app.disable('x-powered-by');
+
+// enable json request procession
+app.use(express.json({
+    limit: '10kb'
+}));
 
 const requiredConfig = [
     'MANAGEMENT_AUTH0_ISSUER_BASE_URL',
