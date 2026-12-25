@@ -107,8 +107,24 @@ function validateEmployeeInput(body){
             };
         }
 
-        
+        employee[field] = body[field].trim();
+
+        if(employee[field].length === 0){
+            return {
+                error: `${field} cannot be empty`
+            };
+        }
+
+        const maxLength = field === 'email' ? 255 : 100;
+
+        if(employee[field].length > maxLength){
+            return{
+                error: `${field} exceeds maximum length`
+            };
+        }
     }
+
+    
 }
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
