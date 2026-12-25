@@ -13,6 +13,7 @@ require('dotenv').config({
 // managementDB configuration
 const managementDB = require('../config/managementDB');
 const { permission } = require('process');
+const { error } = require('console');
 
 //--------------------------------------------------------------------------------
 const app = express();
@@ -69,6 +70,16 @@ function requirePermission(permission){
         
         next();
     };
+}
+
+// employee input validation(for Identity LifeCycle management)
+function validateEmployeeInput(body){
+    
+    if(!body || typeof body !== 'object' || Array.isArray(body)){
+        return {error: 'Invalid request body'};
+    }
+
+    
 }
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
