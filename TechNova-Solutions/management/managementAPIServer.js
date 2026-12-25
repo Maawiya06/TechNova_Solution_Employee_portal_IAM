@@ -137,6 +137,29 @@ function validateEmployeeInput(body){
     return {employee};
 }
 
+//Audit log function
+async function writeAuditLog(dbConnection, actorUserId, action, targetUserId, targetEmail, outcome, details){
+    await dbConnection.execute(
+        `INSERT INTO audit_logs (
+                actor_user_id,
+                action,
+                target_user_id,
+                target_email,
+                outcome,
+                details
+        )
+        VALUES (?, ?, ?, ?, ?, ?)`,
+        [
+            actorUserId,
+            action,
+            targetUserId,
+            targetEmail,
+            outcome,
+            JSON.stringify(details)
+        ]
+    );
+}
+
 // API Routes
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
