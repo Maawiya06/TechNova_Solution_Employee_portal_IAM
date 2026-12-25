@@ -14,6 +14,7 @@ require('dotenv').config({
 const managementDB = require('../config/managementDB');
 const { permission } = require('process');
 const { error } = require('console');
+const { fileURLToPath } = require('url');
 
 //--------------------------------------------------------------------------------
 const app = express();
@@ -86,6 +87,12 @@ function validateEmployeeInput(body){
         'department',
         'designation'
     ];
+
+    const unexpectedFields = Object.keys(body).filter(
+        field => !allowedFields.includes(field)
+    );
+
+    
 }
 app.get('/api/management/test', validateToken, verifyAdministrator, 
          requiredScopes('read:employees'), requirePermission('read:employees'),
