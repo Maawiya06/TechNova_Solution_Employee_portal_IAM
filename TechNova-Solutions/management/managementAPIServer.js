@@ -218,10 +218,21 @@ app.get('/api/management/employees', validateToken, verifyAdministrator,
 
                     return res.status(500).json({
                         message: 'Unable to retrived employees'
-                    });
-            }
+                });
         }
-    );
+    }
+);
+
+app.post('/api/management/employees', validateToken, verifyAdministrator, requiredScopes('create:employees'),
+            requirePermission('create:employees'), async(req, res) => {
+                
+                res.set('Cache-control', 'no-store');
+
+                const actorUserId = req.auth.payload.sub;
+
+                const validation = validateEmployeeInput(req.body);
+
+    })       
 
 // global error-handling middleware
 app.use((err, req, res, next) => {
