@@ -268,6 +268,27 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                             passwordHash
                         ]
                     );
+
+                    const userId = userResult.insertId;
+
+                    // create the employee profile
+                    const [employeeResult] = await connection.execute(
+                        `INSERT INTO employee (
+                                user_id,
+                                first_name,
+                                last_name,
+                                department,
+                                designation
+                        )
+                        VALUES (?, ?, ?, ?, ?)`,
+                        [
+                            userId,
+                            employee.first_name,
+                            employee.last_name,
+                            employee.department,
+                            employee.designation
+                        ]
+                    );
                 }
                 catch(error){
 
