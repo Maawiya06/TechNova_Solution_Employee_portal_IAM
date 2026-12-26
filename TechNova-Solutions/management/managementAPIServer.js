@@ -319,6 +319,34 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                 }
                 catch(error){
 
+                    if(connection && transactionStart){
+                        try{
+                            await connection.rollback();
+                        }
+                        catch(rollbackError){
+                            console.error('Provisioning rollback failed:', rollbackError.code);
+
+                            connection.destroy();
+                            connection = null;
+                        }
+                    }
+
+                    if(connection){
+                        connection.release();
+                        connection = null;
+                    }
+
+                    // Record failed provisioning separately
+                    try{
+                        await writeAuditLog(managementDB, actorUserId, 'EMPLOYEE_CREATED_FAILED', null, employee.email, 'failure',{
+                            reason: error.code === 'ER_DUP_ENTRY' ? 'DUBPLICATE_IDENTITY' : 'PROVISIONING_ERROR'
+                        });
+                    }
+                    catch(auditError){
+                        console.error('Failure audit logging failed:', auditError.code);
+                    }
+
+                    
                 }
     })       
 
