@@ -243,6 +243,35 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                 let connection;
                 let transactionStart = false;
 
+                try{
+                    const randomPassword = crypto.randomBytes(32).toString('hex');
+
+                    const passwordHash = await bcrypt.hash(randomPassword, 12);
+
+                    connection = await managementDB.getConnection();
+
+                    await connection.beginTransaction();
+
+                    transactionStart = true;
+
+                    // create employee creation
+                    const [userResult] = await connection.execute(
+                        `INSERT INTO users (
+                                email,
+                                password_hash,
+                                email_verified,
+                                account_status
+                        )
+                        VALUES (?, ?, FALSE, 'inactive')`,
+                        [
+                            employee.email,
+                            passwordHash
+                        ]
+                    );
+                }
+                catch(error){
+
+                }
     })       
 
 // global error-handling middleware
