@@ -15,6 +15,7 @@ const managementDB = require('../config/managementDB');
 const { permission } = require('process');
 const { error } = require('console');
 const { fileURLToPath } = require('url');
+const { use } = require('react');
 
 //--------------------------------------------------------------------------------
 const app = express();
@@ -289,6 +290,32 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                             employee.designation
                         ]
                     );
+
+                    //Record the administrator action
+                    await writeAuditLog(connection, actorUserId, 'EMPLOYEE_CREATED', userId, employee.email, 'success',
+                        {
+                            employee_id: employeeResult.insertId,
+                            department: employee.department,
+                            accout_status: 'inactive'
+                        }
+                    );
+
+                    await connection.commit();
+                    transactionStart = false;
+                    return res.status(201).json({
+                        message: 'Employee provisioned successfully',
+                        employee: {
+                            user_id: userId,
+                            employee_id: employeeResult.insertId,
+                            first_name: employee.first_name,
+                            last_name: employee.last_name,
+                            email: employee.email,
+                            department: employee.department,
+                            designation: employee.designation,
+                            email_verified: false,
+                            accout_status: 'inactive'
+                        }
+                    });
                 }
                 catch(error){
 
