@@ -232,6 +232,17 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
 
                 const validation = validateEmployeeInput(req.body);
 
+                if(validation.error){
+                    return res.status(400).json({
+                        message: validation.error
+                    });
+                }
+
+                const employee = validation.employee;
+
+                let connection;
+                let transactionStart = false;
+
     })       
 
 // global error-handling middleware
