@@ -346,9 +346,24 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                         console.error('Failure audit logging failed:', auditError.code);
                     }
 
-                    
+                    if(error.code === 'ER_DUP_ENTRY'){
+                        return res.status(409).json({
+                            message: 'Employee identity already exists'
+                        });
+                    }
+
+                    console.error('Employee provisioning failed:', error.code || error.name);
+                    return res.status(500).json({
+                        message: 'Unable to provision employee'
+                    });
                 }
-    })       
+                finally{
+                    if(connection){
+                        connection.release();
+                }
+            }
+        }
+);     
 
 // global error-handling middleware
 app.use((err, req, res, next) => {
