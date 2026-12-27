@@ -314,7 +314,7 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                             department: employee.department,
                             designation: employee.designation,
                             email_verified: false,
-                            accout_status: 'inactive' 
+                            accout_status: 'inactive'
                         }
                     });
                 }
