@@ -301,7 +301,7 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                         }
                     );
 
-                    await connection.commit();
+                    await connection.commit(); 
                     transactionStart = false;
                     return res.status(201).json({
                         message: 'Employee provisioned successfully',
