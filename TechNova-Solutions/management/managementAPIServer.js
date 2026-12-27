@@ -15,7 +15,7 @@ const managementDB = require('../config/managementDB');
 const { permission } = require('process');
 const { error } = require('console');
 const { fileURLToPath } = require('url');
-const { use } = require('react');
+//const { use } = require('react');
 
 //--------------------------------------------------------------------------------
 const app = express();
@@ -224,6 +224,7 @@ app.get('/api/management/employees', validateToken, verifyAdministrator,
     }
 );
 
+// api employee provisioning
 app.post('/api/management/employees', validateToken, verifyAdministrator, requiredScopes('create:employees'),
             requirePermission('create:employees'), async(req, res) => {
                 
@@ -313,7 +314,7 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
                             department: employee.department,
                             designation: employee.designation,
                             email_verified: false,
-                            accout_status: 'inactive'
+                            accout_status: 'inactive' 
                         }
                     });
                 }
@@ -369,6 +370,19 @@ app.post('/api/management/employees', validateToken, verifyAdministrator, requir
 app.use((err, req, res, next) => {
 
     const status = err.status || err.statusCode;
+
+    if(status === 400){
+        return res.status(400).json({
+            message: 'Invalid request body'
+        });
+
+    }
+
+    if(status === 413){
+        return res.status(413).json({
+            message: 'Request body is to large'
+        });
+    }
 
     if(status === 401 || status === 403){
         if(err.headers){
