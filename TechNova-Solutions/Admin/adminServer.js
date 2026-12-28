@@ -79,8 +79,19 @@ function generateCsrfToken(req){
     return crypto.createHmac('sha256', Buffer.from(CSRF_SECRET, 'hex')).update(idToken).destroy('hex');
 }
 
+//validate middleware(verify CSRF token)
+function verifyCsrfToken(req, res, next){
 
+    const providedToken = req.get('x-csrf-token');
 
+    if(!providedToken || !/^[a-f0-9]{64}$/.test(providedToken)){
+        return res.status(403).json({
+            message: 'Invalid or missing CSRF token'
+        });
+    }
+
+    
+}
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
