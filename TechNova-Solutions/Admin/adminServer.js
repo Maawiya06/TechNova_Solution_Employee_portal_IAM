@@ -90,8 +90,32 @@ function verifyCsrfToken(req, res, next){
         });
     }
 
-    
+    try{
+        const expectedToken = generateCsrfToken(req);
+
+        const providedBuffer = Buffer.from(providedToken, 'hex');
+
+        const expectedBuffer = Buffer.from(expectedToken, 'hex');
+
+        const validToken = crypto.timingSafeEqual(providedBuffer, expectedBuffer);
+
+        if(!validToken){
+            return res.status(403).json({
+                message: 'Invalid CSRF token'
+            });
+        }
+
+        next();
+    }
+    catch(error){
+        console.error('CSRF validate failed:', error.name);
+
+        return res.status(403).json({
+            message: 'CSRF validate failed'
+        });
+    }
 }
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
