@@ -1,7 +1,9 @@
 const express = require('express');
 const path = require('path');
+const crypto = require('crypto');
 //requiresAuth()->Requires an authenticated application session
 const { auth, requiresAuth } = require('express-openid-connect');
+const { error } = require('console');
 
 require('dotenv').config({
     path: path.join(__dirname, '.env')
@@ -9,6 +11,13 @@ require('dotenv').config({
 
 const app = express();
 const PORT = process.env.ADMIN_PORT || 5000;
+
+//csrf config
+const CSRF_SECRET = process.env.ADMIN_CSRF_SECRET;
+if(!CSRF_SECRET || !/^[a-fA-F0-9]{64}$/.test(CSRF_SECRET)){
+    throw new error('Invalid or missing ADMIN_CSRF_SECRET');
+}
+const ADMIN_ORIGIN = new URL(process.env.ADMIN_AUTH0_BASE_URL).origin;
 
 app.disable('x-powered-by');
 
