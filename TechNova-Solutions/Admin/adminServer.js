@@ -56,6 +56,17 @@ app.use(auth({
     }
 }));
 
+// api authentication middleware
+function requireApiAuthentication(req, res, next){
+    res.set('Cache-Control', 'no-store');
+    if(!req.oidc.isAuthenticated()){
+        return res.status(401).json({
+            message: 'Authentication required'
+        });
+    }
+    next();
+}
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
