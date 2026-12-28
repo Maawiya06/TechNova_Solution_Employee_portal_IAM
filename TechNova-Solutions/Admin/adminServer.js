@@ -15,7 +15,7 @@ const PORT = process.env.ADMIN_PORT || 5000;
 //csrf config
 const CSRF_SECRET = process.env.ADMIN_CSRF_SECRET;
 if(!CSRF_SECRET || !/^[a-fA-F0-9]{64}$/.test(CSRF_SECRET)){
-    throw new error('Invalid or missing ADMIN_CSRF_SECRET');
+    throw new Error('Invalid or missing ADMIN_CSRF_SECRET');
 }
 const ADMIN_ORIGIN = new URL(process.env.ADMIN_AUTH0_BASE_URL).origin;
 
@@ -67,6 +67,17 @@ function requireApiAuthentication(req, res, next){
     next();
 }
 
+//CSRF Token generation
+function generateCsrfToken(req){
+
+    const idToken = req.oidc.idToken;
+
+    if(!idToken){
+        throw new Error('Authentication session token unavailable')
+    }
+
+    return crypto.createHmac('sha256', Buffer.from(CSRF_SECRET, 'hex')).update(idToken).destroy('hex');
+}
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
