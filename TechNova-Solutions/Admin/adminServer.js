@@ -116,6 +116,16 @@ function verifyCsrfToken(req, res, next){
     }
 }
 
+// Implement request origin
+function verifyRequestOrigin(req, res, next){
+    const origin = req.get('origin');
+    if(origin !== ADMIN_ORIGIN){
+        return res.status(403).json({
+            message: 'Request origin is not allowed'
+        });
+    }
+    next();
+}
 
 app.use(express.static(path.join(__dirname, 'public')));
 
