@@ -116,6 +116,7 @@ function verifyCsrfToken(req, res, next){
     }
 }
 
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
