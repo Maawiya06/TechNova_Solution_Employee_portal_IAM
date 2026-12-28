@@ -73,11 +73,13 @@ function generateCsrfToken(req){
     const idToken = req.oidc.idToken;
 
     if(!idToken){
-        throw new Error('Authentication session token unavailable')
+        throw new Error('Authentication session token unavailable');
     }
 
     return crypto.createHmac('sha256', Buffer.from(CSRF_SECRET, 'hex')).update(idToken).destroy('hex');
 }
+
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
