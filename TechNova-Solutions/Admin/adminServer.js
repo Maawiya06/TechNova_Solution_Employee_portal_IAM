@@ -277,7 +277,21 @@ app.post('/admin/employee', requireApiAuthentication, verifyRequestOrigin,
                 });
             }
             
-
+            const response = await fetch(
+                                 `${process.env.MANAGEMENT_API_BASE_URL}/api/management/employees`,
+                                 {
+                                    method: 'POST',
+                                    headers: {
+                                        Authorization:
+                                              `Bearer ${accessToken.access_token}`,
+                                              'Content-Type':'application/json',
+                                              Accept: 'application/json'
+                                    },
+                                    body: JSON.stringify(req.body),
+                                    redirect: 'error',
+                                    signal: AbortSignal.timeout(10000)
+                                 }
+            );
         }
 })
 app.listen(PORT, '127.0.0.1', () => {
