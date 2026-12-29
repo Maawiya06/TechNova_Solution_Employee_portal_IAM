@@ -301,9 +301,18 @@ app.post('/admin/employee', requireApiAuthentication, verifyRequestOrigin,
                 });
             }
 
-            
+            const data = await response.json();
+            return res.status(response.status).json(data);
         }
-})
+        catch(error){
+            console.error('Employee Provisioning request is failed:', error.name);
+            return res.status(502).json({
+                message: 'Unable to communicate with Management API'
+            });
+        }
+    }
+);
+
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });
