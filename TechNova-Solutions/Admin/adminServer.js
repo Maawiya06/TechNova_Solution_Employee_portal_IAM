@@ -313,7 +313,7 @@ app.post('/admin/employee', requireApiAuthentication, verifyRequestOrigin,
     }
 );
 
-//json error handler
+//json error handler middleware
 app.use((err, req, res, next) => {
 
     if(res.headersSent){
