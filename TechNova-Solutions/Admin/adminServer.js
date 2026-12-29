@@ -129,7 +129,12 @@ function verifyRequestOrigin(req, res, next){
 
 // JSON content-type validation
 function requireJsonContent(req, res, next){
-    
+    if(!req.is('application/json')){
+        return res.status(415).json({
+            message: 'Content-type must be application/json'
+        });
+    }
+    next();
 }
 app.use(express.static(path.join(__dirname, 'public')));
 
