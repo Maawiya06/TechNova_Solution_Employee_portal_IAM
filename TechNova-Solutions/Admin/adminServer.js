@@ -247,7 +247,15 @@ app.get('/admin/employees', requiresAuth(), async (req, res) => {
     }
 });
 
+// CSRF api creation
+app.get('/admin/csrf-token', requireApiAuthentication, (req, res) => {
 
+    try{
+
+        const csrfToken = generateCsrfToken(req);
+        return res.json({csrfToken});
+    }
+})
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });
