@@ -127,6 +127,10 @@ function verifyRequestOrigin(req, res, next){
     next();
 }
 
+// JSON content-type validation
+function requireJsonContent(req, res, next){
+    
+}
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
