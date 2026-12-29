@@ -292,6 +292,16 @@ app.post('/admin/employee', requireApiAuthentication, verifyRequestOrigin,
                                     signal: AbortSignal.timeout(10000)
                                  }
             );
+            const contentType = response.headers.get('content-type') || '';
+            if(!contentType.includes('application/json')){
+                console.error('Unexpected Management API response:', response.status);
+
+                return res.status(502).json({
+                    message: 'Invalid Management API response'
+                });
+            }
+
+            
         }
 })
 app.listen(PORT, '127.0.0.1', () => {
