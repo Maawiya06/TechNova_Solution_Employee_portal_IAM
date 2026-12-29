@@ -202,7 +202,7 @@ app.get('/admin/test-api', requiresAuth(), async(req, res) => {
 });
 
 // connection of admin portal to employee
-app.get('/admin/employees', requiresAuth(), async (req, res) => {
+app.get('/admin/employees', requireApiAuthentication, async (req, res) => {
 
     res.set('Cache-Control', 'no-store');
 
@@ -312,6 +312,37 @@ app.post('/admin/employee', requireApiAuthentication, verifyRequestOrigin,
         }
     }
 );
+
+//json error handler
+app.use((err, req, res, next) => {
+
+    if(res.headersSent){
+        return next(err);
+    }
+
+    const status = err.status || err.statusCode;
+
+    if(status === 400){
+        return res.status(400).json({
+            message: 'Invalid request body'
+        });
+    }
+
+    if(status === 413){
+        return res.status(413).json({
+            message: 'Request body is too large'
+        });
+    }
+
+    if(status === 415){
+        return res.status(415).json({
+            message: 'Unsupported request content'
+        });
+    }
+
+    next(err);
+});
+
 
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
