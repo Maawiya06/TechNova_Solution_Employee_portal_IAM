@@ -136,6 +136,8 @@ function requireJsonContent(req, res, next){
     }
     next();
 }
+
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/admin', requiresAuth(), (req, res) => {
