@@ -264,7 +264,22 @@ app.get('/admin/csrf-token', requireApiAuthentication, (req, res) => {
     }
 });
 
+// employee provisioning proxy endpoint
+app.post('/admin/employee', requireApiAuthentication, verifyRequestOrigin, 
+                            verifyCsrfToken, requireJsonContent, express.json({limit: '10kb'}), async(req, res) => {
+        try{
 
+            const accessToken = req.oidc.accessToken;
+
+            if(!accessToken || !accessToken.access_token || accessToken.isExpired()){
+                return res.status(401).json({
+                    message: 'Please log in again'
+                });
+            }
+            
+
+        }
+})
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });
