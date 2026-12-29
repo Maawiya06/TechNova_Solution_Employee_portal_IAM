@@ -255,7 +255,16 @@ app.get('/admin/csrf-token', requireApiAuthentication, (req, res) => {
         const csrfToken = generateCsrfToken(req);
         return res.json({csrfToken});
     }
-})
+    catch(error){
+        console.error('CSRF generation failed:', error.name);
+
+        return res.status(500).json({
+            message: 'Unable to generate CSRF token'
+        });
+    }
+});
+
+
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`TechNova Admin Portal running on http://localhost:${PORT}`);
 });
