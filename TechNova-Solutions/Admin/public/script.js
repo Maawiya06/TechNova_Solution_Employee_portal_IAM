@@ -255,5 +255,11 @@ async function getProvisioningCsrfToken(){
         throw new Error('Unable to initialize secure provisioning.');
     }
 
-    
+    const data = await response.json();
+
+    if(typeof data.csrfToken !== 'string' || !/^[a-f0-9]{64}$/.test(data.csrfToken)){
+        throw new Error('Invalid security token received');
+    }
+
+    return data.csrfToken;
 }
