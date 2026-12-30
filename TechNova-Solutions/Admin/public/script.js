@@ -246,5 +246,14 @@ async function getProvisioningCsrfToken(){
             redirect: 'error'
         }
     );
+
+    if(response.status === 401){
+        throw new Error('Your session has expired. Please log in again');
+    }
+
+    if(!response.ok){
+        throw new Error('Unable to initialize secure provisioning.');
+    }
+
     
 }
