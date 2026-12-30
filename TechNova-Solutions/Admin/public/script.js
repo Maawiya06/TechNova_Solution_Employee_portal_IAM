@@ -331,6 +331,57 @@ async function provisionEmployee(event){
             throw new Error('Unexpected server response. Check the employee directory before retrying.');
         }
 
-        
+        const data = await response.json();
+        if(response.status === 401){
+            showProvisioningMessage('Your session has expired. Please log in again.', false);
+            return;
+        }
+
+        if(response.status === 403){
+            showProvisioningMessage('Request denied. Check your permissions or log in again.', false);
+            return;
+        }
+
+        if(response.status === 409){
+            showProvisioningMessage('An employee with this email already exists.', false);
+            return;
+        }
+
+        if(response.status === 400){
+            showProvisioningMessage(data.message || 'Invalid employee information.', false);
+            return;
+        }
+
+        if(response.status !== 201){
+            showProvisioningMessage('Provisioning could not be confirmed. Check the employee directory before retrying.', false);
+            return;
+        }
+
+        closeOnboardingForm();
+
+        showProvisioningMessage('Employee provisioned successfully. Account status: Inactive.', true);
+
+        // Refresh the existing employee directory
+        try{
+            await loadEmployees();
+        }
+        catch(refreshError){
+            showProvisioningMessage('Employee created successfully. Refresh the page to update the directory.', true);
+        }
+    }
+    catch(error){
+        showProvisioningMessage(
+            requestSubmitted ? 'Unable to confirm provisioning. Check the employee directory before retrying.'
+                             : error.message,
+                             false
+        );
+    }
+    finally{
+        provisioningInProcess = false;
+        createEmployeeBtn.disabled = false;
+        cancelOnboardingBtn.disabled = false;
+        addEmployeeBtn.disabled = false;
+
+        createEmployeeBtn.textContent = 'Create Employee';
     }
 }
