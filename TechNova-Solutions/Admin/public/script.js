@@ -233,3 +233,18 @@ function closeOnboardingForm(){
 
 addEmployeeBtn.addEventListener('click', openOnboardingForm);
 cancelOnboardingBtn.addEventListener('click', closeOnboardingForm);
+
+//implement CSRF token retrievel on employee onbording
+async function getProvisioningCsrfToken(){
+
+    const response = await fetch(
+        '/admin/csrf-token',
+        {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            redirect: 'error'
+        }
+    );
+    
+}
