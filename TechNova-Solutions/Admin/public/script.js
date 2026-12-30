@@ -223,3 +223,10 @@ function openOnboardingForm(){
     provisioningMessage.textContent = '';
     document.getElementById('first-name').focus();
 }
+
+function closeOnboardingForm(){
+    onboardingForm.reset();
+    onboardingContainer.hidden = true;
+    addEmployeeBtn.setAttribute('aria-expanded', 'false');
+    addEmployeeBtn.focus();
+}
