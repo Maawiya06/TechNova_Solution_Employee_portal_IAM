@@ -1,5 +1,4 @@
-const e = require("express");
-
+//const e = require("express");
 let employees = [];
 
 const table = document.getElementById('employee-table');
@@ -200,7 +199,7 @@ statusFilter.addEventListener('change', filterEmployees);
 
 loadEmployees();
 
-// employee onbording
+// Employee Onboarding
 const addEmployeeBtn = document.getElementById('add-employee-btn');
 const onboardingContainer = document.getElementById('onboarding-container');
 const onboardingForm = document.getElementById('employee-onboarding-form');
@@ -208,35 +207,46 @@ const cancelOnboardingBtn = document.getElementById('cancel-onboarding-btn');
 const createEmployeeBtn = document.getElementById('create-employee-btn');
 const provisioningMessage = document.getElementById('provisioning-message');
 
-let provisioningInProcess = false;
+let provisioningInProgress = false;
 
-function showProvisioningMessage(message, success){
+function showProvisioningMessage(message, success) {
 
     provisioningMessage.textContent = message;
-    provisioningMessage.className = success ? 'provisioning-success' : 'provisioning-error';
+
+    provisioningMessage.className = success
+        ? 'provisioning-success'
+        : 'provisioning-error';
 }
 
-function openOnboardingForm(){
+
+function openOnboardingForm() {
 
     onboardingContainer.hidden = false;
-    addEmployeeBtn.setAttribute('aria-expanded', 'true');
+
+    addEmployeeBtn.setAttribute('aria-expanded','true');
 
     provisioningMessage.textContent = '';
+
     document.getElementById('first-name').focus();
 }
 
-function closeOnboardingForm(){
+
+function closeOnboardingForm() {
+
     onboardingForm.reset();
+
     onboardingContainer.hidden = true;
-    addEmployeeBtn.setAttribute('aria-expanded', 'false');
+
+    addEmployeeBtn.setAttribute('aria-expanded','false');
+
     addEmployeeBtn.focus();
 }
 
-addEmployeeBtn.addEventListener('click', openOnboardingForm);
-cancelOnboardingBtn.addEventListener('click', closeOnboardingForm);
+addEmployeeBtn.addEventListener('click',openOnboardingForm);
+cancelOnboardingBtn.addEventListener('click',closeOnboardingForm);
 
 //implement CSRF token retrievel on employee onbording
-async function getProvisioningCsrfToken(){
+async function getProvisioningCsrfToken() {
 
     const response = await fetch(
         '/admin/csrf-token',
@@ -248,36 +258,37 @@ async function getProvisioningCsrfToken(){
         }
     );
 
-    if(response.status === 401){
-        throw new Error('Your session has expired. Please log in again');
+    if (response.status === 401) {
+        throw new Error('Your session has expired. Please log in again.');
     }
 
-    if(!response.ok){
+    if (!response.ok) {
         throw new Error('Unable to initialize secure provisioning.');
     }
 
     const data = await response.json();
 
-    if(typeof data.csrfToken !== 'string' || !/^[a-f0-9]{64}$/.test(data.csrfToken)){
-        throw new Error('Invalid security token received');
+    if (typeof data.csrfToken !== 'string' || !/^[a-f0-9]{64}$/.test(data.csrfToken)) {
+        throw new Error('Invalid security token received.');
     }
-
     return data.csrfToken;
 }
 
 // implement employee provisioning
-async function provisionEmployee(event){
+async function provisionEmployee(event) {
 
     event.preventDefault();
 
-    if(provisioningInProcess){
+    if (provisioningInProgress) {
         return;
     }
 
     provisioningMessage.textContent = '';
+
     const formData = new FormData(onboardingForm);
 
     const employee = {
+
         first_name: formData.get('first_name').trim(),
         last_name: formData.get('last_name').trim(),
         email: formData.get('email').trim().toLowerCase(),
@@ -285,35 +296,31 @@ async function provisionEmployee(event){
         designation: formData.get('designation').trim()
     };
 
-    if(Object.values(employee).some(value => value.length === 0)){
-        showProvisioningMessage('All employee fields are required.', false);
+    if (Object.values(employee).some(value => value.length === 0)) {
+        showProvisioningMessage('All employee fields are required.',false);
         return;
     }
 
     const corporateEmailPattern = /^[a-z0-9._%+-]+@technova\.example$/;
 
-    if(!corporateEmailPattern.test(employee.email)){
-        showProvisioningMessage('Enter a valid TechNova corporate email.', false);
+    if (!corporateEmailPattern.test(employee.email)) {
+        showProvisioningMessage('Enter a valid TechNova corporate email.',false);
         return;
     }
 
-    provisioningInProcess = true;
-
+    provisioningInProgress = true;
     createEmployeeBtn.disabled = true;
     cancelOnboardingBtn.disabled = true;
     addEmployeeBtn.disabled = true;
-
     createEmployeeBtn.textContent = 'Creating...';
 
     let requestSubmitted = false;
 
-    try{
+    try {
         const csrfToken = await getProvisioningCsrfToken();
-
         requestSubmitted = true;
-
         const response = await fetch(
-            '/admin/employees',
+            '/admin/employee',
             {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -322,66 +329,70 @@ async function provisionEmployee(event){
                     'Content-Type': 'application/json',
                     'x-csrf-token': csrfToken
                 },
+
                 body: JSON.stringify(employee)
             }
         );
 
         const contentType = response.headers.get('content-type') || '';
-        if(!contentType.includes('application/json')){
+
+        if (!contentType.includes('application/json')) {
             throw new Error('Unexpected server response. Check the employee directory before retrying.');
         }
 
         const data = await response.json();
-        if(response.status === 401){
-            showProvisioningMessage('Your session has expired. Please log in again.', false);
+
+        if (response.status === 401) {
+            showProvisioningMessage('Your session has expired. Please log in again.',false);
             return;
         }
 
-        if(response.status === 403){
-            showProvisioningMessage('Request denied. Check your permissions or log in again.', false);
+        if (response.status === 403) {
+            showProvisioningMessage('Request denied. Check your permissions or log in again.',false);
             return;
         }
 
-        if(response.status === 409){
-            showProvisioningMessage('An employee with this email already exists.', false);
+        if (response.status === 409) {
+            showProvisioningMessage('An employee with this email already exists.',false);
             return;
         }
 
-        if(response.status === 400){
-            showProvisioningMessage(data.message || 'Invalid employee information.', false);
+        if (response.status === 400) {
+            showProvisioningMessage(data.message || 'Invalid employee information.',false);
             return;
         }
 
-        if(response.status !== 201){
-            showProvisioningMessage('Provisioning could not be confirmed. Check the employee directory before retrying.', false);
+        if (response.status !== 201) {
+            showProvisioningMessage('Provisioning could not be confirmed. Check the employee directory before retrying.',false);
             return;
         }
 
         closeOnboardingForm();
+        showProvisioningMessage('Employee provisioned successfully. Account status: Inactive.',true);
 
-        showProvisioningMessage('Employee provisioned successfully. Account status: Inactive.', true);
-
-        // Refresh the existing employee directory
-        try{
+        // Refresh the existing employee directory.
+        try {
             await loadEmployees();
+        } catch (refreshError) {
+            showProvisioningMessage('Employee created successfully. Refresh the page to update the directory.',true);
         }
-        catch(refreshError){
-            showProvisioningMessage('Employee created successfully. Refresh the page to update the directory.', true);
-        }
-    }
-    catch(error){
+    } catch (error) {
         showProvisioningMessage(
-            requestSubmitted ? 'Unable to confirm provisioning. Check the employee directory before retrying.'
-                             : error.message,
-                             false
+            requestSubmitted
+                ? 'Unable to confirm provisioning. Check the employee directory before retrying.'
+                : error.message,
+
+            false
         );
-    }
-    finally{
-        provisioningInProcess = false;
+
+    } finally {
+
+        provisioningInProgress = false;
         createEmployeeBtn.disabled = false;
         cancelOnboardingBtn.disabled = false;
         addEmployeeBtn.disabled = false;
-
         createEmployeeBtn.textContent = 'Create Employee';
     }
 }
+
+onboardingForm.addEventListener('submit',provisionEmployee);
