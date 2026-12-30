@@ -1,3 +1,4 @@
+const e = require("express");
 
 let employees = [];
 
@@ -262,4 +263,74 @@ async function getProvisioningCsrfToken(){
     }
 
     return data.csrfToken;
+}
+
+// implement employee provisioning
+async function provisionEmployee(event){
+
+    event.preventDefault();
+
+    if(provisioningInProcess){
+        return;
+    }
+
+    provisioningMessage.textContent = '';
+    const formData = new FormData(onboardingForm);
+
+    const employee = {
+        first_name: formData.get('first_name').trim(),
+        last_name: formData.get('last_name').trim(),
+        email: formData.get('email').trim().toLowerCase(),
+        department: formData.get('department').trim(),
+        designation: formData.get('designation').trim()
+    };
+
+    if(Object.values(employee).some(value => value.length === 0)){
+        showProvisioningMessage('All employee fields are required.', false);
+        return;
+    }
+
+    const corporateEmailPattern = /^[a-z0-9._%+-]+@technova\.example$/;
+
+    if(!corporateEmailPattern.test(employee.email)){
+        showProvisioningMessage('Enter a valid TechNova corporate email.', false);
+        return;
+    }
+
+    provisioningInProcess = true;
+
+    createEmployeeBtn.disabled = true;
+    cancelOnboardingBtn.disabled = true;
+    addEmployeeBtn.disabled = true;
+
+    createEmployeeBtn.textContent = 'Creating...';
+
+    let requestSubmitted = false;
+
+    try{
+        const csrfToken = await getProvisioningCsrfToken();
+
+        requestSubmitted = true;
+
+        const response = await fetch(
+            '/admin/employees',
+            {
+                method: 'POST',
+                credentials: 'same-origin',
+                redirect: 'error',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-csrf-token': csrfToken
+                },
+                body: JSON.stringify(employee)
+            }
+        );
+
+        const contentType = response.headers.get('content-type') || '';
+        if(!contentType.includes('application/json')){
+            throw new Error('Unexpected server response. Check the employee directory before retrying.');
+        }
+
+        
+    }
 }
