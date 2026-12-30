@@ -230,3 +230,6 @@ function closeOnboardingForm(){
     addEmployeeBtn.setAttribute('aria-expanded', 'false');
     addEmployeeBtn.focus();
 }
+
+addEmployeeBtn.addEventListener('click', openOnboardingForm);
+cancelOnboardingBtn.addEventListener('click', closeOnboardingForm);
