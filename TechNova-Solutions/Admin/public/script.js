@@ -200,7 +200,7 @@ statusFilter.addEventListener('change', filterEmployees);
 loadEmployees();
 
 // employee onbording
-const addEmployee = document.getElementById('add-employee-btn');
+const addEmployeeBtn = document.getElementById('add-employee-btn');
 const onboardingContainer = document.getElementById('onboarding-container');
 const onboardingForm = document.getElementById('employee-onboarding-form');
 const cancelOnboardingBtn = document.getElementById('cancel-onboarding-btn');
@@ -210,5 +210,16 @@ const provisioningMessage = document.getElementById('provisioning-message');
 let provisioningInProcess = false;
 
 function showProvisioningMessage(message, success){
-    
+
+    provisioningMessage.textContent = message;
+    provisioningMessage.className = success ? 'provisioning-success' : 'provisioning-error';
+}
+
+function openOnboardingForm(){
+
+    onboardingContainer.hidden = false;
+    addEmployeeBtn.setAttribute('aria-expanded', 'true');
+
+    provisioningMessage.textContent = '';
+    document.getElementById('first-name').focus();
 }
