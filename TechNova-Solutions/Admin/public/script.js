@@ -198,3 +198,12 @@ searchInput.addEventListener('input', filterEmployees);
 statusFilter.addEventListener('change', filterEmployees);
 
 loadEmployees();
+
+// employee onbording
+const addEmployee = document.getElementById('add-employee-btn');
+const onboardingContainer = document.getElementById('onboarding-container');
+const onboardingForm = document.getElementById('employee-onboarding-form');
+const cancelOnboardingBtn = document.getElementById('cancel-onboarding-btn');
+const createEmployeeBtn = document.getElementById('create-employee-btn');
+const provisioningMessage = document.getElementById('provisioning-message');
+

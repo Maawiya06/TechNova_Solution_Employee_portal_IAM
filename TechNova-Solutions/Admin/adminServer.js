@@ -76,7 +76,7 @@ function generateCsrfToken(req){
         throw new Error('Authentication session token unavailable');
     }
 
-    return crypto.createHmac('sha256', Buffer.from(CSRF_SECRET, 'hex')).update(idToken).destroy('hex');
+    return crypto.createHmac('sha256', Buffer.from(CSRF_SECRET, 'hex')).update(idToken).digest('hex');
 }
 
 //validate middleware(verify CSRF token)

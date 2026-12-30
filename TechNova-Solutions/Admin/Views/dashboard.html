@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -49,6 +48,168 @@
             </div>
 
         </section>
+
+<section class="provisioning-section">
+
+    <div class="provisioning-header">
+
+        <div>
+            <h2>Employee Provisioning</h2>
+
+            <p>
+                Create and manage employee identities.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="add-employee-btn"
+            class="primary-btn"
+            aria-expanded="false"
+            aria-controls="onboarding-container">
+
+            + Add Employee
+
+        </button>
+
+    </div>
+
+    <p id="provisioning-message"
+       role="status"
+       aria-live="polite"></p>
+
+    <div id="onboarding-container" hidden>
+
+        <h3>Provision New Employee</h3>
+
+        <form id="employee-onboarding-form">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="first-name">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="first-name"
+                        name="first_name"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="last-name">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="last-name"
+                        name="last_name"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="employee-email">
+                        Corporate Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="employee-email"
+                        name="email"
+                        placeholder="employee@technova.example"
+                        maxlength="255"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="employee-department">
+                        Department
+                    </label>
+
+                    <input
+                        type="text"
+                        id="employee-department"
+                        name="department"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="employee-designation">
+                        Designation
+                    </label>
+
+                    <input
+                        type="text"
+                        id="employee-designation"
+                        name="designation"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+            </div>
+
+            <div class="onboarding-notice">
+
+                <p>
+                    <strong>Initial Account Status:</strong>
+                    Inactive
+                </p>
+
+                <p>
+                    <strong>Email Verification:</strong>
+                    Pending
+                </p>
+
+                <p>
+                    The employee will establish their own
+                    password during secure onboarding.
+                </p>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    id="cancel-onboarding-btn"
+                    class="secondary-btn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    id="create-employee-btn"
+                    class="primary-btn">
+
+                    Create Employee
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
         <section class="directory-section">
 
