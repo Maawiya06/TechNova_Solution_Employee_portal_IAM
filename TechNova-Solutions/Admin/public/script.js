@@ -207,3 +207,8 @@ const cancelOnboardingBtn = document.getElementById('cancel-onboarding-btn');
 const createEmployeeBtn = document.getElementById('create-employee-btn');
 const provisioningMessage = document.getElementById('provisioning-message');
 
+let provisioningInProcess = false;
+
+function showProvisioningMessage(message, success){
+    
+}
