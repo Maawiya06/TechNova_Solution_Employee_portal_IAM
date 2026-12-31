@@ -46,5 +46,4 @@ async function loadEmployeeProfile() {
         profile.hidden = true;  
     }
 }
-
 document.addEventListener('DOMContentLoaded', loadEmployeeProfile); 
