@@ -43,7 +43,7 @@ async function loadEmployeeProfile() {
     } 
     catch (error) {
         message.textContent = 'Unable to load employee information.';
-        profile.hidden = true;
+        profile.hidden = true; 
     }
 }
 
