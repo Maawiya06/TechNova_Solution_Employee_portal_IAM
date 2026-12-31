@@ -17,7 +17,7 @@ if (!API_SECRET || API_SECRET.length < 32) {
 }
 
 app.disable('x-powered-by');
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '10kb' })); 
 
 // Service-to-service authentication
 function verifyApiSecret(req, res, next) {
