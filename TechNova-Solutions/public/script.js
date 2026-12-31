@@ -38,7 +38,7 @@ async function loadEmployeeProfile() {
         document.getElementById('employee-designation').textContent = employee.designation || 'Not assigned';
 
         message.hidden = true;
-        profile.hidden = false;
+        profile.hidden = false; 
 
     } 
     catch (error) {
