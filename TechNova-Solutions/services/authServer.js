@@ -154,7 +154,8 @@ app.post('/api/auth/get-user', async (req, res) => {
 
         return res.status(200).json(userProfile(user));
 
-    } catch (error) {
+    } 
+    catch (error) {
         console.error('Get user database error:', error.code);
 
         return res.status(500).json({
