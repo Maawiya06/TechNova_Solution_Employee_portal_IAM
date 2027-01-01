@@ -20,7 +20,6 @@ async function loadEmployeeProfile() {
         if (!response.ok) {
             throw new Error('Unable to load employee profile');
         }
-
         const employee = await response.json();
 
         const fullName = `${employee.first_name} ${employee.last_name}`;
