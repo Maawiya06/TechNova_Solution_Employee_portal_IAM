@@ -176,7 +176,8 @@ async function startServer() {
             );
         });
 
-    } catch (error) {
+    } 
+    catch (error) {
         console.error('Authentication database connection failed:', error.code);
         await authDB.end();
         process.exit(1);
