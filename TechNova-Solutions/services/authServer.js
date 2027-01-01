@@ -35,7 +35,6 @@ function verifyApiSecret(req, res, next) {
             message: 'Unauthorized API request'
         });
     }
-
     next();
 }
 
