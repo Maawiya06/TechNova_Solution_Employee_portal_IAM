@@ -15,7 +15,7 @@ async function loadEmployeeProfile() {
         if (response.redirected) {
             window.location.assign('/login');
             return;
-        }
+        } 
 
         if (!response.ok) {
             throw new Error('Unable to load employee profile');

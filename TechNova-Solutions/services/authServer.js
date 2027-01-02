@@ -182,5 +182,5 @@ async function startServer() {
         await authDB.end();
         process.exit(1);
     }
-}
+} 
 startServer();  
