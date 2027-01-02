@@ -9,7 +9,7 @@ const authDB = require('../config/authDB');
 
 const app = express();
 const PORT = process.env.AUTH_API_PORT || 4000;
-const API_SECRET = process.env.AUTH_API_SECRET;
+const API_SECRET = process.env.AUTH_API_SECRET; 
 
 if (!API_SECRET || API_SECRET.length < 32) {
     console.error('Authentication API secret is missing or too short');
